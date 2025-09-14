@@ -1,0 +1,5 @@
+export component Button(props: { text: string, onClick: () => void }) {
+  <button class="bg-white text-black hover:bg-black hover:text-white transition-all duration-300 p-2 rounded-md border border-black" onClick={props.onClick}>
+    {props.text}
+  </button>
+}

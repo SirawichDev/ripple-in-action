@@ -1,58 +1,26 @@
+import { Button } from './components/Button.ripple';
 export component App() {
-	<div class='container'>
-		<h1>{'Welcome to Ripple!'}</h1>
-		<div class='counter'>
-			let $count = 0;
+	let $name = ''
+	let $password = ''
+	let $email = ''
+	function handleSubmit(event: Event) {
+		$name = event.target.name.value
+		$password = event.target.password.value
+		$email = event.target.email.value
+		event.preventDefault();
+		console.log('submit');
+	}
+	<div class=' flex shadow-sm flex-col gap-4 items-center justify-center h-screen'>
+		<h1 class=" text-3xl font-bold animate-bounce underline">{'Hello from Sandwiched developer'}</h1>
+		<form onsubmit={handleSubmit} class=" p-4 bg-white border border-black rounded-md flex flex-col gap-4 min-w-[400px]">
+			<input name='name' placeholder='Enter your name' class="border border-black rounded-md p-2" />
+			<input name='password' placeholder='Entter your password' type="password" class="border border-black rounded-md p-2" />
+			<input name='email' placeholder='Enter your email' type="email" class="border border-black rounded-md p-2" />
 
-			<button onClick={() => $count--}>{'-'}</button>
-			<span class='count'>{$count}</span>
-			<button onClick={() => $count++}>{'+'}</button>
-		</div>
-		<div>
-			<p>{'This is a basic Ripple application template.'}</p>
-			<p>
-				{'Edit '}
-				<code>{'src/App.ripple'}</code>
-				{' to get started.'}
-			</p>
-		</div>
+			<h1>{$name}</h1>
+			<h1>{$password}</h1>
+			<h1>{$email}</h1>
+ 			<Button text="Submit" onClick={() => console.log('clicked')} />
+			</form>
 	</div>
-
-  <style>
-    .container {
-      text-align: center;
-      font-family: "Arial", sans-serif;
-    }
-
-    p {
-      margin: 12px 0;
-      font-family: "Arial", sans-serif;
-    }
-
-    code {
-      background: #f4f4f4;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: "Courier New", monospace;
-      color: #333;
-    }
-
-    button {
-      font-size: 1.5em;
-      padding: 6px 12px;
-      margin: 0 6px;
-      cursor: pointer;
-      border: none;
-      font-family: "Courier New", monospace;
-    }
-
-    button:hover {
-      background-color: #e0e0e0;
-    }
-
-    .count {
-      margin: 0 12px;
-      font-size: 1.5em;
-    }
-  </style>
 }

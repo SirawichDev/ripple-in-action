@@ -23,6 +23,8 @@
     "vite-plugin-ripple": "^0.2.29"
   },
   "dependencies": {
-    "ripple": "^0.2.35"
+    "@tailwindcss/vite": "^4.1.13",
+    "ripple": "^0.2.35",
+    "tailwindcss": "^4.1.13"
   }
 }
